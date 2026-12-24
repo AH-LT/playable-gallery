@@ -3,9 +3,11 @@
 *{box-sizing:border-box}body{margin:auto;max-width:1240px;padding:32px 4% 60px;background:#10131c;color:#fafaff;font:15px system-ui,sans-serif}header,nav,button,article{display:flex;align-items:center;gap:10px}header{justify-content:space-between}small{color:#b6f674;letter-spacing:3px;font-weight:800}h1{margin:6px 0;font-size:30px}input,button{background:#222838;color:white;border:0;border-radius:24px;padding:11px 17px;font:inherit}input{width:min(39vw,260px);font-size:16px}button{cursor:pointer}button.on{background:#b6f674;color:#10131c;font-weight:bold}nav{margin:18px 0 24px}span{margin-left:auto;color:#abb3c6;font-size:13px}main{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:24px 16px}a{color:white;text-decoration:none;min-width:0}article{position:relative;overflow:hidden;border-radius:16px;background:#222838}img{width:100%;aspect-ratio:3/4;object-fit:cover;transition:.2s}a:hover img{transform:scale(1.05)}i,b{position:absolute;background:#111827dc;font: bold 12px system-ui;border-radius:8px;padding:5px 8px;top:9px;left:9px}b{top:auto;left:auto;right:10px;bottom:10px;background:#b6f674;color:#10131c;border-radius:50%;padding:9px 11px 9px 13px}h3{margin:9px 0 4px;font-size:15px;overflow-wrap:anywhere}em{font:13px system-ui;color:#a4afc6}dialog{background:black;border:none;padding:0;max-width:none;max-height:none;width:100%;height:100%;overflow:hidden}iframe{width:100%;height:100%;border:0}dialog button{position:absolute;top:max(8px,env(safe-area-inset-top));left:6px;background:#10131cd9;padding:7px 12px;font-size:13px}body:has(dialog[open]){overflow:hidden}@media(max-width:415px){main{grid-template-columns:1fr 1fr;gap:20px 12px}h1{font-size:25px}nav{gap:6px}}
 </style>
 <header><div><small>AH-LT / PLAY</small><h1>试玩案例库</h1></div><input type=search placeholder="搜索案例" aria-label="搜索案例"></header>
-<nav><button class=on>全部</button><button>2D</button><button>3D</button><span></span></nav><main></main>
+<nav><button class=on>全部</button><button>3D</button><button>2D</button><span></span></nav><main></main>
 <dialog><iframe title="试玩" allow="autoplay; fullscreen" sandbox="allow-scripts allow-same-origin"></iframe><button>‹ 返回</button></dialog>
 <script src="list.js"></script><script>
+// 首页优先展示全部 3D 案例，保留各组内部顺序
+games.sort((a,b)=>b[2].localeCompare(a[2]))
 const q=document.querySelector('input'), grid=document.querySelector('main'), modal=document.querySelector('dialog'), frame=document.querySelector('iframe')
 // 按项目类型和关键词筛选案例
 function render(){
@@ -28,3 +30,4 @@ onhashchange=syncGame
 if(location.hash){const hash=location.hash;history.replaceState(null,'',location.pathname);history.pushState(null,'',hash)}
 render();syncGame()
 </script></html>
+
