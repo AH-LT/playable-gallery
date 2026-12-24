@@ -114,8 +114,8 @@ def main():
         raise RuntimeError('本地有未推送的提交，请先检查')
     with tempfile.TemporaryDirectory() as temp:
         folder = Path(temp)/'gallery'
-        git(SITE,'clone','--quiet','--shared',str(SITE),str(folder))
-        git(folder,'config','core.autocrlf','false')
+        git(SITE,'clone','-c','core.autocrlf=false','--quiet','--shared',str(SITE),str(folder))
+
         changed = prepare(folder,SOURCE)
         if dry or not changed:
             print('未上传任何文件')
@@ -129,3 +129,4 @@ def main():
 
 if __name__ == '__main__':
     main()
+
