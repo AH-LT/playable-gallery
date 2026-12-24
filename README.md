@@ -2,6 +2,10 @@
 
 [打开试玩网页](https://ah-lt.github.io/playable-gallery/)
 
+手机扫码即可试玩，无需登录。
+
+[![试玩案例库二维码](./qr.png)](https://ah-lt.github.io/playable-gallery/)
+
 ## Windows 一键更新
 
 本机已配置时，直接双击桌面的「一键更新试玩案例.bat」。这是公开网站，运行后会自动发布，请只放入可以公开下载的单文件 HTML。
