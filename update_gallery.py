@@ -1,6 +1,6 @@
 """从桌面导入单文件试玩案例，保留已发布的编号和自定义顺序。"""
 from pathlib import Path
-import hashlib, io, json, shutil, subprocess, sys, tempfile, time
+import argparse, hashlib, io, json, shutil, subprocess, sys, tempfile, time
 from urllib.request import urlopen
 from urllib.error import URLError
 from PIL import Image
@@ -101,9 +101,10 @@ def verify(folder, changed):
 
 # 先同步远端，在临时目录完成截图和提交，避免失败时污染原仓库
 def main():
-    dry = sys.argv[1:] == ['--dry-run']
-    if sys.argv[1:] and not dry:
-        raise ValueError('仅支持 --dry-run 预演参数')
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--source', type=Path, default=SOURCE)
+    parser.add_argument('--dry-run', action='store_true')
+    args = parser.parse_args()
     if git(SITE,'remote','get-url','origin').removesuffix('.git') != REMOTE.removesuffix('.git'):
         raise RuntimeError('请使用 AH-LT/playable-gallery 的 HTTPS 克隆仓库')
     if git(SITE,'status','--porcelain') or git(SITE,'branch','--show-current')!='main':
@@ -116,12 +117,13 @@ def main():
         folder = Path(temp)/'gallery'
         git(SITE,'clone','-c','core.autocrlf=false','--quiet','--shared',str(SITE),str(folder))
 
-        changed = prepare(folder,SOURCE)
-        if dry or not changed:
+        changed = prepare(folder,args.source)
+        if args.dry_run or not changed:
             print('未上传任何文件')
             return
         git(folder,'add','list.js',*[f'{i}.{ext}' for i in changed for ext in ('html','webp')])
         git(folder,'-c','user.name=AH-LT','-c','user.email=AH-LT@users.noreply.github.com','commit','-m','更新试玩案例及封面')
+        print('正在上传到 GitHub…')
         git(folder,'push',REMOTE,'HEAD:main')
         print('已推送，正在等待网站发布…')
         git(SITE,'pull','--ff-only','origin','main')
