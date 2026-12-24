@@ -19,8 +19,8 @@ function render(){
 // 根据地址切换游戏，关闭时释放游戏资源
 function syncGame(){
  const row=games.find(([id])=>location.hash==='#play-'+id)
- if(row){frame.src=row[0]+'.html';modal.showModal()}
- else{modal.close();frame.src='about:blank'}
+ if(row){modal.showModal();frame.contentWindow.location.replace(row[0]+'.html')}
+ else{modal.close();frame.contentWindow.location.replace('about:blank')}
 }
 document.querySelectorAll('nav button').forEach(btn=>btn.onclick=()=>{document.querySelector('.on').className='';btn.className='on';render()})
 q.oninput=render
@@ -30,4 +30,5 @@ onhashchange=syncGame
 if(location.hash){const hash=location.hash;history.replaceState(null,'',location.pathname);history.pushState(null,'',hash)}
 render();syncGame()
 </script></html>
+
 
